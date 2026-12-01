@@ -50,6 +50,40 @@ ul { list-style: none; }
     margin-inline: auto;
 }
 
+/* ---------- PEDIDO PERSONALIZADO ---------- */
+.custom-order {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(300px, 1.1fr);
+    gap: clamp(28px, 6vw, 76px);
+    align-items: start;
+    padding: clamp(26px, 5vw, 56px);
+    margin: 0 0 54px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #f8e9e9, #fffaf7 68%);
+}
+.custom-order-copy { position: sticky; top: 125px; }
+.custom-order-copy h2 { margin: 10px 0 14px; font: 600 clamp(2rem, 4vw, 3rem)/1.05 var(--serif); color: var(--wine-deep); }
+.custom-order-copy h2 em { color: var(--rose); }
+.custom-order-copy p { max-width: 44ch; color: var(--ink-soft); }
+.custom-order .form-card { padding: 26px; }
+.custom-order .form-note { margin-top: 12px; }
+.custom-order select, .custom-order input, .custom-order textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--ink);
+    background: #fff;
+    font: inherit;
+}
+.custom-order textarea { min-height: 112px; resize: vertical; }
+@media (max-width: 760px) {
+    .custom-order { grid-template-columns: 1fr; gap: 22px; padding: 24px 18px; }
+    .custom-order-copy { position: static; }
+    .custom-order .form-card { padding: 20px 16px; }
+}
+
 /* ---------- BARRA 18+ ---------- */
 .age-bar {
     background: var(--wine);

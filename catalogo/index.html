@@ -48,6 +48,39 @@
         <section class="section" style="padding-top:20px">
             <div class="container">
 
+                <section class="custom-order" aria-labelledby="customOrderTitle">
+                    <div class="custom-order-copy">
+                        <span class="eyebrow">Diseña a tu gusto</span>
+                        <h2 id="customOrderTitle">Pide tu conjunto <em>personalizado</em></h2>
+                        <p>Elige una referencia, sugiere otro color y cuéntanos el estilo que imaginas. Revisaremos contigo las medidas y qué ajustes permite cada diseño antes de confirmar el pedido.</p>
+                    </div>
+                    <form id="customOrderForm" class="form-card">
+                        <div class="field">
+                            <label for="customModel">Referencia o diseño</label>
+                            <select id="customModel" name="modelo" required>
+                                <option value="">Elige una referencia</option>
+                                <option>Sonya</option><option>Irelia</option><option>Riven</option>
+                                <option>Lilith</option><option>Xayah</option><option>Kayle</option>
+                                <option>Idea nueva (la describo abajo)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="customColor">Color deseado</label>
+                            <input id="customColor" name="color" type="text" maxlength="60" placeholder="Por ejemplo: lavanda, azul noche…" required>
+                        </div>
+                        <div class="field">
+                            <label for="customStyle">Estilo o cambios que imaginas</label>
+                            <textarea id="customStyle" name="estilo" maxlength="600" placeholder="Describe el diseño, detalles o cambios que te gustaría pedir…" required></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="customFit">Medidas o preferencia de ajuste (opcional)</label>
+                            <input id="customFit" name="ajuste" type="text" maxlength="240" placeholder="Puedes dejarlo en blanco y consultarlo por mensaje">
+                        </div>
+                        <button class="btn btn-primary btn-block" type="submit">Preparar pedido por WhatsApp</button>
+                        <p class="form-note" id="customOrderNote">Se abrirá WhatsApp con el mensaje listo para revisar y enviar. No guardamos lo que escribas en este formulario. El ajuste y la disponibilidad se confirman antes de aceptar el pedido.</p>
+                    </form>
+                </section>
+
                 <div class="toolbar">
                     <div class="search">
                         <input type="search" id="buscador" placeholder="Buscar por nombre…" aria-label="Buscar producto">
@@ -227,5 +260,6 @@
     <script src="../productos-data.js"></script>
     <script src="../script.js"></script>
     <script src="../productos.js"></script>
+    <script src="../pedido-personalizado.js"></script>
 </body>
 </html>
