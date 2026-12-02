@@ -796,6 +796,7 @@ ul { list-style: none; }
     position: absolute;
     border-radius: 50%;
     border: 1px solid rgba(255, 92, 92, 0.26);
+    pointer-events: none;
 }
 
 .cta-band::before { width: 360px; height: 360px; right: -80px; top: -120px; }
