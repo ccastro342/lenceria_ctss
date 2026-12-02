@@ -52,6 +52,11 @@
             </div>
         </article>`).join('');
 
+    const introCatalogo = document.querySelector('.page-hero p');
+    if (introCatalogo) {
+        introCatalogo.textContent = `${Object.keys(productos).length} diseños seleccionados. Buscá por nombre, filtrá por estilo y elegí tu color.`;
+    }
+
     const cards = [...grid.querySelectorAll('.product-card')];
     const chips = [...document.querySelectorAll('.chip')];
     const buscador = document.getElementById('buscador');
