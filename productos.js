@@ -41,7 +41,7 @@
     grid.innerHTML = Object.entries(productos).map(([id, p], i) => `
         <article class="product-card" data-categoria="${slugCategoria(p.categoria)}" data-id="${escapar(id)}" style="--d:${Math.min(i, 8) * .08}s">
             <div class="card-media" data-open="${escapar(id)}">
-                <img src="${escapar(p.img)}" alt="${escapar(p.nombre)}">
+                <img src="${escapar(p.img)}" alt="${escapar(p.nombre)}" loading="lazy" decoding="async">
                 <span class="card-tag">${escapar(p.categoria)}</span>
             </div>
             <div class="card-body">
