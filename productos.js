@@ -127,6 +127,18 @@
     const modalColores = document.getElementById('modalColores');
     const modalAdd = document.getElementById('modalAdd');
     const modalClose = document.getElementById('modalClose');
+    const WHATSAPP_NUMERO = '573123852575';
+
+    const modalWhatsApp = document.createElement('a');
+    if (modalAdd) {
+        modalWhatsApp.className = 'btn btn-ghost btn-block';
+        modalWhatsApp.id = 'modalWhatsApp';
+        modalWhatsApp.target = '_blank';
+        modalWhatsApp.rel = 'noopener noreferrer';
+        modalWhatsApp.style.marginTop = '8px';
+        modalWhatsApp.textContent = 'Consultar por WhatsApp';
+        modalAdd.insertAdjacentElement('afterend', modalWhatsApp);
+    }
 
     let productoActual = null;
     let talleElegido = '';
@@ -137,6 +149,20 @@
         contenedor.querySelectorAll('.opt').forEach((b) => {
             b.classList.toggle('selected', b.dataset.value === valor);
         });
+    }
+
+    function actualizarWhatsAppProducto() {
+        if (!modalWhatsApp || !productoActual) return;
+
+        const detalles = [
+            `Me interesa el conjunto ${productoActual.nombre} (${window.CTS.formato(productoActual.precio)})`,
+            talleElegido ? `Talle: ${talleElegido}` : '',
+            colorElegido ? `Color: ${colorElegido}` : ''
+        ].filter(Boolean).join('. ');
+
+        modalWhatsApp.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
+            `Hola, vengo de la página de Lencería CtS. ${detalles}. ¿Está disponible?`
+        )}`;
     }
 
     function abrirModal(id) {
@@ -166,6 +192,7 @@
             b.addEventListener('click', () => {
                 talleElegido = b.dataset.value;
                 marcarOpcion(modalTalles, talleElegido);
+                actualizarWhatsAppProducto();
             });
         });
 
@@ -173,8 +200,11 @@
             b.addEventListener('click', () => {
                 colorElegido = b.dataset.value;
                 marcarOpcion(modalColores, colorElegido);
+                actualizarWhatsAppProducto();
             });
         });
+
+        actualizarWhatsAppProducto();
 
         scrollYAntesDelModal = window.scrollY;
         if (window.scrollX) window.scrollTo(0, scrollYAntesDelModal);

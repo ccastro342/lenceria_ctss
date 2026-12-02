@@ -172,12 +172,30 @@
                 .map((i) => `• ${i.nombre} (Talle ${i.talle}${i.color ? ', ' + i.color : ''}) x${i.cantidad}`)
                 .join('\n');
 
-            alert(
-                '¡Gracias por tu pedido!\n\n' +
-                detalle +
-                '\n\nTotal: ' + formato(total) +
-                '\n\nTe contactamos por WhatsApp para coordinar pago y envío.'
-            );
+            const mensaje = [
+                'Hola, vengo de la página de Lencería CtS.',
+                '',
+                'Quiero confirmar este pedido:',
+                '',
+                detalle,
+                '',
+                `Total: ${formato(total)}`,
+                '',
+                'Quedo pendiente para coordinar pago y envío.'
+            ].join('\n');
+
+            const enlace = document.createElement('a');
+            enlace.href = `https://wa.me/573123852575?text=${encodeURIComponent(mensaje)}`;
+            enlace.target = '_blank';
+            enlace.rel = 'noopener noreferrer';
+            document.body.appendChild(enlace);
+            enlace.click();
+            enlace.remove();
+
+            const nota = document.querySelector('.summary-card .form-note');
+            if (nota) {
+                nota.textContent = 'Abrimos WhatsApp con tu pedido. Enviá el mensaje para confirmarlo.';
+            }
         });
     }
 

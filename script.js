@@ -149,14 +149,45 @@
     if (form) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
+
             const nota = document.getElementById('formNote');
-            const nombre = form.querySelector('#nombre').value.trim();
+            const datos = new FormData(form);
+            const nombre = String(datos.get('nombre') || '').trim();
+            const email = String(datos.get('email') || '').trim();
+            const telefono = String(datos.get('telefono') || '').trim();
+            const asunto = String(datos.get('asunto') || '').trim();
+            const mensaje = String(datos.get('mensaje') || '').trim();
+            const asuntos = {
+                precios: 'Consulta de precios',
+                talles: 'Consulta de talles',
+                envios: 'Envíos y entregas',
+                pedido: 'Pedido especial',
+                otro: 'Otro'
+            };
+
+            const lineas = [
+                'Hola, vengo de la página de Lencería CtS.',
+                '',
+                `Nombre: ${nombre}`,
+                `Correo: ${email}`,
+                ...(telefono ? [`Teléfono: ${telefono}`] : []),
+                ...(asunto ? [`Asunto: ${asuntos[asunto] || asunto}`] : []),
+                '',
+                mensaje
+            ];
+
+            const enlace = document.createElement('a');
+            enlace.href = `https://wa.me/573123852575?text=${encodeURIComponent(lineas.join('\n'))}`;
+            enlace.target = '_blank';
+            enlace.rel = 'noopener noreferrer';
+            document.body.appendChild(enlace);
+            enlace.click();
+            enlace.remove();
 
             if (nota) {
-                nota.textContent = '¡Gracias' + (nombre ? ', ' + nombre : '') + '! Te respondemos a la brevedad.';
+                nota.textContent = 'Abrimos WhatsApp con tu consulta lista para enviar. Tus datos no se comparten con terceros.';
                 nota.style.color = 'var(--wine)';
             }
-            form.reset();
         });
     }
 })();
