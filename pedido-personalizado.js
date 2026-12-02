@@ -19,7 +19,7 @@
         if (ajuste) lineas.push(`Medidas o preferencia de ajuste: ${ajuste}`);
         lineas.push('Por favor, confirmen disponibilidad, precio y opciones de ajuste antes de tomar el pedido.');
 
-        const url = `https://wa.me/?text=${encodeURIComponent(lineas.join('\n'))}`;
+        const url = `https://wa.me/573123852575?text=${encodeURIComponent(lineas.join('\n'))}`;
         window.open(url, '_blank', 'noopener,noreferrer');
     });
 })();
